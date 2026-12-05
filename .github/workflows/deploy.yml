@@ -1,0 +1,77 @@
+name: Deploy Pages Hub to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run Content & Hygiene Guardrails
+        run: |
+          set -euo pipefail
+          for f in README.md src/*.md; do
+            lines=$(wc -l < "$f")
+            if [ "$lines" -ge 300 ]; then
+              echo "FAIL: $f has $lines lines (limit < 300)"
+              exit 1
+            fi
+          done
+          if grep -rnE 'TODO|TBD|\{\{' README.md src/; then
+            echo "FAIL: Placeholder found"
+            exit 1
+          fi
+          if grep -rnE '(/home/[a-zA-Z0-9._-]+/|/Users/[a-zA-Z0-9._-]+/|C:\\Users\\|file:///home/|file:///Users/)' README.md src/; then
+            echo "FAIL: Absolute local path found"
+            exit 1
+          fi
+          if grep -rn 'http://' README.md src/ | grep -v 'http://localhost'; then
+            echo "FAIL: Non-HTTPS external URL found"
+            exit 1
+          fi
+
+      - name: Build VitePress Site
+        run: npm run docs:build
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'src/.vitepress/dist'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: validate-and-build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
