@@ -1,32 +1,16 @@
 # About This Hub
 
-A lightweight VitePress portal that groups individual GitHub Pages sites under one clean, dark-themed navigation index.
+A central hub for knowledge sharing, built with a focus on clear, distraction-free individual consumption.
 
-Updated: `2026-12-05 08:35 UTC`
+Updated: `2026-12-05 08:47 UTC`
 
-## Design Principles
+## Purpose
 
-- **Quick to scan:** Short pages, plain-English summaries, and direct `https://` links.
-- **Minimal setup:** Pure Markdown content with a single VitePress configuration file.
-- **Dark mode by default:** Comfortable reading across desktop, tablet, and mobile screens.
-- **Built-in local search:** Press `/` or click the search bar to jump straight to any listed site.
+- **Knowledge sharing:** Groups topic-specific reference portals in one easy-to-find place.
+- **Individual consumption:** Organized for quick scanning, plain-English reading, and direct access without clutter or noise.
+- **Focused topics:** Each linked site covers a dedicated domain so you can jump straight to what you want to read.
 
-## Local Preview (Docker)
+## Where to Start
 
-Run the included script from the repository root to build and serve the site locally on port `8081`:
-
-```bash
-./run.sh
-```
-
-Then open `http://localhost:8081/home/`. Stop the container anytime with:
-
-```bash
-./run.sh stop
-```
-
-## Adding a New Page
-
-1. Add a new feature card to [Home](./index.md).
-2. Add a row to the table in [Pages Directory](./pages.md).
-3. Run `npm run docs:build` to verify a clean static build before pushing to `main`.
+- Open the [Home](./index.md) page for quick-launch cards.
+- Browse the [Pages Directory](./pages.md) for a full summary table of available sites.
