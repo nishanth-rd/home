@@ -1,4 +1,2 @@
-node_modules/
-src/.vitepress/dist/
-src/.vitepress/cache/
+book/
 .DS_Store

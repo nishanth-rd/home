@@ -1,43 +1,34 @@
-# Pages Hub (`nishanth-rd/home`)
+# Reading Room (`nishanth-rd/home`)
 
-A minimal, dark-themed VitePress navigation site for published GitHub Pages portals.
+A minimal, dark-themed (`ayu`) mdBook navigation site for published GitHub Pages portals.
 
-## Quick Start (Docker)
-
-```bash
-./run.sh
-```
-
-Open `http://localhost:8081/home/` in your browser. To stop the container:
+## Quick Start
 
 ```bash
-./run.sh stop
+./run.sh        # Stage build in /tmp and start Docker preview on http://localhost:8081/home/
+./run.sh dev    # Serve locally with mdbook using /tmp/home-book as build dir
+./run.sh build  # Build static output to /tmp/home-book
+./run.sh stop   # Stop the Docker container
 ```
 
-Override the default port if needed:
+Override the default port or build directory if needed:
 
 ```bash
 PORT=9000 ./run.sh
+BUILD_DIR=/tmp/custom-home-book ./run.sh build
 ```
 
-## Local Development (Node.js 22+)
+## Direct `mdbook` Usage
 
 ```bash
-npm install
-npm run docs:dev
-```
-
-Build static output to `src/.vitepress/dist/`:
-
-```bash
-npm run docs:build
+mdbook serve --dest-dir /tmp/home-book --open
+mdbook build --dest-dir /tmp/home-book
 ```
 
 ## Structure
 
-- `src/.vitepress/config.mts` — Single VitePress configuration file (`base: '/home/'`, dark theme, local search).
-- `src/index.md` — Landing page with quick-launch cards.
-- `src/pages.md` — Directory table of published sites.
-- `src/about.md` — Design notes and local preview instructions.
-- `Dockerfile` & `run.sh` — Multi-stage `node:22-alpine` → `nginx:alpine` container setup.
+- `book.toml` — Minimal mdBook configuration (`ayu` dark theme, `site-url = "/home/"`).
+- `src/SUMMARY.md` — Sidebar navigation structure.
+- `src/index.md` — Landing page with direct links to published portals.
+- `Dockerfile` & `run.sh` — Multi-stage `alpine` (mdBook) → `nginx:alpine` container and WSL-friendly `/tmp` build helper.
 - `.github/workflows/deploy.yml` — Automated build, validation, and GitHub Pages deployment.

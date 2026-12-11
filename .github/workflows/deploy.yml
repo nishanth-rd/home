@@ -1,4 +1,4 @@
-name: Deploy Pages Hub to GitHub Pages
+name: Deploy Reading Room to GitHub Pages
 
 on:
   push:
@@ -21,17 +21,21 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install Dependencies
-        run: npm install
+      - name: Install mdBook
+        env:
+          MDBOOK_VERSION: v0.5.4
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL "https://github.com/rust-lang/mdBook/releases/download/${MDBOOK_VERSION}/mdbook-${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C "$HOME/.local/bin" mdbook
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/mdbook" --version
 
       - name: Run Content & Hygiene Guardrails
         run: |
           set -euo pipefail
+          test -f book.toml
+          test -f src/SUMMARY.md
           for f in README.md src/*.md; do
             lines=$(wc -l < "$f")
             if [ "$lines" -ge 300 ]; then
@@ -52,8 +56,8 @@ jobs:
             exit 1
           fi
 
-      - name: Build VitePress Site
-        run: npm run docs:build
+      - name: Build mdBook Site
+        run: mdbook build
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
@@ -63,7 +67,7 @@ jobs:
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'src/.vitepress/dist'
+          path: 'book'
 
   deploy:
     environment:
