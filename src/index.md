@@ -1,9 +1,13 @@
 Updated: `2026-12-05 08:35 UTC`
 
-## [Tech & AI Research Hub](https://nishanth-rd.github.io/research/)
+## Tech & AI Research Hub
 
-Tracks AI foundations, edge computing, autonomous mobility, AI security, science applications, and high-demand skills. ([Source](https://github.com/nishanth-rd/research))
+Tracks AI foundations, edge computing, autonomous mobility, AI security, science applications, and high-demand skills.
 
-## [Strategic Technology Management & Adaptation](https://nishanth-rd.github.io/mgmt-tech-research/)
+<a href="https://nishanth-rd.github.io/research/" target="_blank" rel="noopener noreferrer">Open Research Hub</a> · <a href="https://github.com/nishanth-rd/research" target="_blank" rel="noopener noreferrer">Source</a>
 
-Curates peer-reviewed research and frameworks on workplace AI adoption, socio-technical systems, and engineering design. ([Source](https://github.com/nishanth-rd/mgmt-tech-research))
+## Strategic Technology Management & Adaptation
+
+Curates peer-reviewed research and frameworks on workplace AI adoption, socio-technical systems, and engineering design.
+
+<a href="https://nishanth-rd.github.io/mgmt-tech-research/" target="_blank" rel="noopener noreferrer">Open Management Portal</a> · <a href="https://github.com/nishanth-rd/mgmt-tech-research" target="_blank" rel="noopener noreferrer">Source</a>
