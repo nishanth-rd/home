@@ -1,4 +1,4 @@
-# Reading Room (`nishanth-rd/home`)
+# Knowledge Index (`nishanth-rd/home`)
 
 A minimal, dark-themed single-page HTML dashboard linking directly to each repository's `src/01_index.md` source file.
 
