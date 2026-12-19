@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Reading Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #141612;
+      --bg-glow-sage: rgba(124, 148, 120, 0.08);
+      --bg-glow-earth: rgba(176, 138, 102, 0.07);
+      --surface: #1b1e19;
+      --surface-hover: #22261f;
+      --border: #2f352b;
+      --border-hover: #7f977b;
+      --text: #ece7de;
+      --text-muted: #aab2a4;
+      --text-subtle: #8b9485;
+      --accent-sage: #94ab8f;
+      --accent-earth: #c2a27c;
+      --focus: #a7bfa2;
+      --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+      -webkit-text-size-adjust: 100%;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(60rem 40rem at 15% 15%, var(--bg-glow-sage), transparent 65%),
+        radial-gradient(50rem 35rem at 85% 85%, var(--bg-glow-earth), transparent 65%);
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding:
+        max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-top))
+        max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-right))
+        max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-bottom))
+        max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-left));
+    }
+
+    .container {
+      width: 100%;
+      max-width: 60rem;
+    }
+
+    h3 {
+      margin: 0 0 clamp(1rem, 2.2vw, 1.5rem);
+      font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: clamp(1rem, 2.2vw, 1.35rem);
+    }
+
+    .tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-height: 11.5rem;
+      padding: clamp(1.25rem, 2.6vw, 1.65rem);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: inherit;
+      text-decoration: none;
+      transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
+    }
+
+    .tile:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .tile:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+      border-color: var(--border-hover);
+    }
+
+    .tile-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .tile-title {
+      font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.125rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .tile-arrow {
+      flex-shrink: 0;
+      width: 1.05rem;
+      height: 1.05rem;
+      margin-top: 0.2rem;
+      color: var(--accent-sage);
+      opacity: 0.75;
+      transition: transform 180ms ease, opacity 180ms ease, color 180ms ease;
+    }
+
+    .tile:hover .tile-arrow,
+    .tile:focus-visible .tile-arrow {
+      opacity: 1;
+      color: var(--accent-earth);
+      transform: translate(2px, -2px);
+    }
+
+    .tile-desc {
+      margin: 0;
+      font-size: clamp(0.92rem, 0.89rem + 0.14vw, 0.98rem);
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .tile-meta {
+      margin-top: auto;
+      padding-top: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-subtle);
+      letter-spacing: 0.01em;
+    }
+
+    .dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 999px;
+      background-color: var(--accent-sage);
+      flex-shrink: 0;
+    }
+
+    .tile--earth .dot {
+      background-color: var(--accent-earth);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tile,
+      .tile-arrow {
+        transition: none;
+      }
+
+      .tile:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h3>Reading Room</h3>
+    <section class="grid" aria-label="Repositories">
+      <a class="tile" href="https://github.com/nishanth-rd/research/blob/main/src/01_index.md" target="_blank" rel="noopener noreferrer">
+        <div class="tile-header">
+          <span class="tile-title">Tech &amp; AI Research Hub</span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </div>
+        <p class="tile-desc">Tracks AI foundations, edge computing, autonomous mobility, AI security, science applications, and high-demand skills.</p>
+        <div class="tile-meta">
+          <span class="dot" aria-hidden="true"></span>
+          <span>nishanth-rd/research &middot; src/01_index.md</span>
+        </div>
+      </a>
+
+      <a class="tile tile--earth" href="https://github.com/nishanth-rd/mgmt-tech-research/blob/main/src/01_index.md" target="_blank" rel="noopener noreferrer">
+        <div class="tile-header">
+          <span class="tile-title">Strategic Technology Management &amp; Adaptation</span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </div>
+        <p class="tile-desc">Curates peer-reviewed research and frameworks on workplace AI adoption, socio-technical systems, and engineering design.</p>
+        <div class="tile-meta">
+          <span class="dot" aria-hidden="true"></span>
+          <span>nishanth-rd/mgmt-tech-research &middot; src/01_index.md</span>
+        </div>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

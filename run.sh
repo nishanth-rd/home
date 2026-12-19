@@ -7,7 +7,7 @@ cd "${SCRIPT_DIR}"
 IMAGE_NAME="home-portal:latest"
 CONTAINER_NAME="home-portal"
 PORT="${PORT:-8081}"
-BUILD_DIR="${BUILD_DIR:-/tmp/home-book}"
+BUILD_DIR="${BUILD_DIR:-/tmp/home-site}"
 DOCKER_BUILD_DIR="${DOCKER_BUILD_DIR:-/tmp/home-portal-build}"
 
 case "${1:-docker}" in
@@ -17,21 +17,20 @@ case "${1:-docker}" in
     echo "Stopped."
     ;;
   build)
+    rm -rf "${BUILD_DIR}"
     mkdir -p "${BUILD_DIR}"
-    echo "Building mdBook into ${BUILD_DIR}..."
-    mdbook build --dest-dir "${BUILD_DIR}"
+    cp index.html "${BUILD_DIR}/index.html"
+    echo "Copied static site into ${BUILD_DIR}/"
     ;;
   dev|serve)
-    mkdir -p "${BUILD_DIR}"
-    echo "Serving mdBook from ${BUILD_DIR} on http://localhost:${PORT}/ ..."
-    mdbook serve --dest-dir "${BUILD_DIR}" --port "${PORT}"
+    echo "Serving static site on http://localhost:${PORT}/ ..."
+    python3 -m http.server "${PORT}" --bind 127.0.0.1
     ;;
   docker|"")
     echo "Staging build context in ${DOCKER_BUILD_DIR}..."
     rm -rf "${DOCKER_BUILD_DIR}"
     mkdir -p "${DOCKER_BUILD_DIR}"
-    cp Dockerfile book.toml "${DOCKER_BUILD_DIR}/"
-    cp -r src "${DOCKER_BUILD_DIR}/src"
+    cp Dockerfile index.html "${DOCKER_BUILD_DIR}/"
 
     echo "Building ${IMAGE_NAME}..."
     docker build -t "${IMAGE_NAME}" "${DOCKER_BUILD_DIR}"

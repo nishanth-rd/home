@@ -1,8 +1,0 @@
-[book]
-title = "Reading Room"
-
-[output.html]
-default-theme = "ayu"
-preferred-dark-theme = "ayu"
-site-url = "/home/"
-no-section-label = true
