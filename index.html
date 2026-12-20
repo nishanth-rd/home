@@ -74,6 +74,10 @@
       color: var(--text);
     }
 
+    .section-heading {
+      margin-top: clamp(2rem, 4vw, 2.75rem);
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
@@ -175,6 +179,18 @@
       background-color: var(--accent-earth);
     }
 
+    .badge {
+      margin-left: auto;
+      padding: 0.1rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-subtle);
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .tile,
       .tile-arrow {
@@ -218,6 +234,57 @@
         <div class="tile-meta">
           <span class="dot" aria-hidden="true"></span>
           <span>nishanth-rd/mgmt-tech-research &middot; src/01_index.md</span>
+        </div>
+      </a>
+    </section>
+
+    <h3 class="section-heading">Internal References</h3>
+    <section class="grid" aria-label="Internal References">
+      <a class="tile" href="https://github.com/nishanth-rd/about-model-development" target="_blank" rel="noopener noreferrer">
+        <div class="tile-header">
+          <span class="tile-title">Model Development</span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </div>
+        <p class="tile-desc">Structured reference covering data preprocessing, architecture design, training, fine-tuning, evaluation, and reproducibility.</p>
+        <div class="tile-meta">
+          <span class="dot" aria-hidden="true"></span>
+          <span>about-model-development</span>
+          <span class="badge">Private</span>
+        </div>
+      </a>
+
+      <a class="tile tile--earth" href="https://github.com/nishanth-rd/about-model-deployment" target="_blank" rel="noopener noreferrer">
+        <div class="tile-header">
+          <span class="tile-title">Model Deployment</span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </div>
+        <p class="tile-desc">Structured reference covering model formats, serving and inference, scaling, edge deployment, observability, and rollouts.</p>
+        <div class="tile-meta">
+          <span class="dot" aria-hidden="true"></span>
+          <span>about-model-deployment</span>
+          <span class="badge">Private</span>
+        </div>
+      </a>
+
+      <a class="tile" href="https://github.com/nishanth-rd/about-model-compression" target="_blank" rel="noopener noreferrer">
+        <div class="tile-header">
+          <span class="tile-title">Model Compression</span>
+          <svg class="tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </div>
+        <p class="tile-desc">Structured reference covering quantization, pruning, distillation, low-rank factorization, efficient architectures, and parameter sharing.</p>
+        <div class="tile-meta">
+          <span class="dot" aria-hidden="true"></span>
+          <span>about-model-compression</span>
+          <span class="badge">Private</span>
         </div>
       </a>
     </section>
